@@ -1,0 +1,30 @@
+{
+  "name": "rube.works",
+  "version": "1.0.0",
+  "description": "Digital rube Goldberg machines never looked so cool!",
+  "main": "index.js",
+  "scripts": {
+    "start": "tsx index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/lila-debug/Rube.Works.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/lila-debug/Rube.Works/issues"
+  },
+  "homepage": "https://github.com/lila-debug/Rube.Works#readme",
+  "dependencies": {
+    "ai": "^7.0.22",
+    "dotenv": "^17.4.2"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.1",
+    "tsx": "^4.23.0",
+    "typescript": "^7.0.2"
+  }
+}
