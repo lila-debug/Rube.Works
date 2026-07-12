@@ -1,0 +1,18 @@
+{
+  "name": "product-pipeline",
+  "version": "1.0.0",
+  "description": "Notion braindump → PRD/SRD/Architecture/Spec + Linear tickets, automated.",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "POLL_INTERVAL_MS=10000 node src/index.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.30.0",
+    "@notionhq/client": "^2.3.0",
+    "dotenv": "^16.4.5"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

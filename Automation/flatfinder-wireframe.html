@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FlatFinder — Wireframe Playground</title>
+<style>
+:root {
+  --cerulean: #0081a7;
+  --teal:     #00afb9;
+  --bg:       #fdfcdc;
+  --apricot:  #fed9b7;
+  --coral:    #f07167;
+  --surface:  #ffffff;
+  --surface2: #fef6ea;
+  --border:   #d6eef4;
+  --text:     #12303d;
+  --text2:    #3d6472;
+  --text3:    #7eaab8;
+  --green:    #2d9e6b;
+  --green-bg: #e6f7f0;
+  --ytext:    #7a5c00;
+  --ybg:      #fff8e1;
+  --rbg:      #fff0ee;
+  --r: 12px;
+  --font: 'Inter', system-ui, sans-serif;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+/* TOPBAR */
+.topbar { background: var(--surface); border-bottom: 2px solid var(--border); padding: 0 20px; height: 54px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 10px rgba(0,129,167,.07); }
+.logo { font-weight: 800; font-size: 17px; display: flex; align-items: center; gap: 9px; }
+.logo-dot { width: 10px; height: 10px; background: var(--teal); border-radius: 50%; }
+.logo em { color: var(--cerulean); font-style: normal; }
+.tabs { display: flex; gap: 2px; background: var(--bg); border: 1.5px solid var(--border); border-radius: 10px; padding: 4px; }
+.tab { padding: 5px 12px; border-radius: 7px; font-size: 12px; font-weight: 600; cursor: pointer; color: var(--text2); border: none; background: none; transition: all .15s; white-space: nowrap; }
+.tab:hover { background: var(--apricot); color: var(--text); }
+.tab.active { background: var(--cerulean); color: #fff; }
+.notif { background: var(--rbg); color: var(--coral); font-size: 11px; font-weight: 800; padding: 4px 10px; border-radius: 20px; }
+
+/* LAYOUT */
+.layout { display: flex; flex: 1; overflow: hidden; height: calc(100vh - 54px); }
+
+/* SIDEBAR */
+.sidebar { width: 210px; min-width: 210px; background: var(--surface); border-right: 2px solid var(--border); padding: 18px 0; overflow-y: auto; }
+.sb-section { padding: 0 12px; margin-bottom: 22px; }
+.sb-label { font-size: 10px; font-weight: 800; color: var(--text3); text-transform: uppercase; letter-spacing: 1px; margin-bottom: 6px; }
+.sb-item { display: flex; align-items: center; gap: 9px; padding: 7px 10px; border-radius: 9px; font-size: 13px; color: var(--text2); cursor: pointer; transition: all .12s; margin-bottom: 2px; font-weight: 500; }
+.sb-item:hover { background: var(--bg); color: var(--text); }
+.sb-item.active { background: #e0f0f7; color: var(--cerulean); font-weight: 700; }
+.sb-count { margin-left: auto; background: var(--apricot); color: var(--text2); font-size: 11px; font-weight: 700; padding: 1px 7px; border-radius: 20px; }
+.agent-row { display: flex; align-items: center; gap: 7px; font-size: 12px; color: var(--text2); padding: 3px 2px; margin-bottom: 3px; }
+.adot { width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0; }
+
+/* MAIN */
+.main { flex: 1; overflow-y: auto; padding: 26px; }
+.screen { display: none; }
+.screen.active { display: block; }
+
+/* PAGE HEADER */
+.ph { margin-bottom: 22px; }
+.ph h1 { font-size: 22px; font-weight: 800; margin-bottom: 4px; }
+.ph p { font-size: 13px; color: var(--text2); }
+
+/* BADGES */
+.badge { display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+.bg { background: var(--green-bg); color: var(--green); }
+.bt { background: #e0f6f7; color: var(--teal); }
+.bb { background: #e0f0f7; color: var(--cerulean); }
+.bc { background: var(--rbg); color: var(--coral); }
+.by { background: var(--ybg); color: var(--ytext); }
+.bgr { background: #f0f0f0; color: #777; }
+.bap { background: #fff0e6; color: #a04800; }
+
+/* CARDS */
+.card { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r); padding: 18px; box-shadow: 0 2px 8px rgba(0,129,167,.05); }
+.ct { font-size: 10px; font-weight: 800; color: var(--text3); text-transform: uppercase; letter-spacing: .7px; margin-bottom: 14px; }
+
+/* STATS */
+.stats { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; margin-bottom: 22px; }
+.stat { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r); padding: 16px 18px; box-shadow: 0 2px 8px rgba(0,129,167,.05); }
+.sv { font-size: 30px; font-weight: 800; margin-bottom: 2px; }
+.sl { font-size: 12px; color: var(--text2); font-weight: 500; }
+.sd { font-size: 11px; margin-top: 5px; font-weight: 600; }
+.up { color: var(--green); } .dn { color: var(--coral); }
+
+/* GRIDS */
+.g2 { display: grid; grid-template-columns: 1fr 290px; gap: 18px; }
+.g3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.g3a { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+
+/* LISTING CARD */
+.lc { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r); overflow: hidden; transition: box-shadow .15s, transform .1s; cursor: pointer; box-shadow: 0 2px 8px rgba(0,129,167,.05); }
+.lc:hover { box-shadow: 0 6px 20px rgba(0,129,167,.15); transform: translateY(-2px); }
+.li { height: 120px; background: linear-gradient(135deg,var(--apricot),#fce8d0); display: flex; align-items: center; justify-content: center; position: relative; font-size:12px; color:var(--text3); }
+.lmatch { position: absolute; top: 8px; right: 8px; background: var(--cerulean); color: #fff; font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 20px; }
+.lstatus { position: absolute; top: 8px; left: 8px; }
+.lb { padding: 13px; }
+.la { font-size: 13px; font-weight: 700; margin-bottom: 3px; }
+.lp { font-size: 19px; font-weight: 800; color: var(--cerulean); margin-bottom: 6px; }
+.lm { font-size: 12px; color: var(--text2); display: flex; gap: 10px; margin-bottom: 10px; }
+.lax { display: flex; gap: 6px; }
+
+/* BUTTONS */
+.btn { padding: 8px 18px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; border: none; transition: all .12s; }
+.bsm { padding: 5px 12px; border-radius: 7px; font-size: 12px; font-weight: 700; cursor: pointer; border: none; transition: all .12s; }
+.bp { background: var(--cerulean); color: #fff; }
+.bp:hover { background: #006d8f; }
+.bte { background: var(--teal); color: #fff; }
+.bgh { background: var(--bg); color: var(--text2); border: 1.5px solid var(--border); }
+.bgh:hover { background: var(--apricot); color: var(--text); }
+
+/* ACTIVITY */
+.ai { display: flex; gap: 9px; padding: 9px 0; border-bottom: 1px solid var(--border); font-size: 12px; align-items: flex-start; }
+.ai:last-child { border-bottom: none; }
+.adott { width: 8px; height: 8px; border-radius: 50%; margin-top: 4px; flex-shrink: 0; }
+.at { color: var(--text3); margin-left: auto; white-space: nowrap; font-size: 11px; }
+.ax { color: var(--text2); line-height: 1.5; }
+.ax strong { color: var(--text); }
+
+/* ═══ KANBAN ═══ */
+.kw { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 16px; min-height: calc(100vh - 180px); }
+.kc { min-width: 224px; width: 224px; flex-shrink: 0; display: flex; flex-direction: column; }
+.kch { display: flex; align-items: center; justify-content: space-between; padding: 10px 13px; background: var(--surface); border: 1.5px solid var(--border); border-bottom: none; border-radius: 12px 12px 0 0; }
+.kct { font-size: 12px; font-weight: 800; color: var(--text); display: flex; align-items: center; gap: 6px; }
+.ks { height: 4px; }
+.kca { background: var(--bg); border: 1.5px solid var(--border); border-top: none; border-radius: 0 0 12px 12px; padding: 10px; display: flex; flex-direction: column; gap: 7px; flex: 1; min-height: 180px; }
+.kk { background: var(--surface); border: 1.5px solid var(--border); border-radius: 10px; padding: 12px; cursor: pointer; transition: box-shadow .15s, transform .1s; box-shadow: 0 1px 4px rgba(0,129,167,.06); }
+.kk:hover { box-shadow: 0 4px 14px rgba(0,129,167,.14); transform: translateY(-1px); }
+.kka { font-size: 12px; font-weight: 700; color: var(--text); margin-bottom: 3px; }
+.kkp { font-size: 14px; font-weight: 800; color: var(--cerulean); margin-bottom: 5px; }
+.kkm { font-size: 11px; color: var(--text2); margin-bottom: 7px; }
+.kkf { display: flex; align-items: center; justify-content: space-between; }
+.kks { font-size: 10px; font-weight: 700; color: var(--text3); }
+.kadd { display: flex; align-items: center; justify-content: center; gap: 5px; padding: 8px; border-radius: 8px; font-size: 12px; font-weight: 700; color: var(--text3); cursor: pointer; border: 1.5px dashed var(--border); background: transparent; transition: all .12s; width: 100%; }
+.kadd:hover { border-color: var(--teal); color: var(--teal); background: var(--green-bg); }
+
+/* AGENTS */
+.ag3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.agc { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r); padding: 18px; transition: box-shadow .15s; box-shadow: 0 2px 8px rgba(0,129,167,.04); }
+.agc:hover { box-shadow: 0 6px 20px rgba(0,129,167,.1); }
+.agi { font-size: 28px; margin-bottom: 9px; }
+.agn { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+.agr { font-size: 12px; color: var(--text2); margin-bottom: 11px; line-height: 1.6; }
+.agt { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 11px; }
+.tc { padding: 3px 9px; border-radius: 20px; font-size: 10px; font-weight: 700; background: var(--bg); color: var(--text2); border: 1.5px solid var(--border); }
+
+/* PIPELINE */
+.pf { display: flex; flex-direction: column; max-width: 660px; margin: 0 auto; }
+.ps { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r); padding: 14px 18px; box-shadow: 0 2px 8px rgba(0,129,167,.05); }
+.pc { width: 2px; height: 26px; background: var(--border); margin: 0 auto; position: relative; }
+.pc::after { content: '▼'; position: absolute; bottom: -3px; left: 50%; transform: translateX(-50%); color: var(--text3); font-size: 10px; }
+.pd { background: var(--ybg); border: 1.5px solid #f5d060; border-radius: 10px; padding: 12px 18px; color: var(--ytext); font-weight: 700; font-size: 13px; display: flex; align-items: flex-start; gap: 10px; }
+.pb { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 4px 0; }
+.pp { background: var(--green-bg); border: 1.5px solid #a8dfc5; }
+.pfl { background: var(--rbg); border: 1.5px solid #f5c0bb; }
+.pn { width: 24px; height: 24px; border-radius: 50%; background: var(--cerulean); color: #fff; font-size: 11px; font-weight: 800; display: inline-flex; align-items: center; justify-content: center; margin-right: 9px; flex-shrink: 0; }
+.pr { display: flex; align-items: flex-start; }
+.pt { font-size: 14px; font-weight: 700; margin-bottom: 2px; color: var(--text); }
+.pd2 { font-size: 12px; color: var(--text2); line-height: 1.5; }
+.pcon { flex: 1; }
+
+/* DATA MODEL */
+.eg { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 18px; }
+.ec { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r); padding: 14px; }
+.en { font-size: 12px; font-weight: 800; color: var(--cerulean); margin-bottom: 9px; text-transform: uppercase; letter-spacing: .5px; }
+.ef { font-size: 12px; color: var(--text2); padding: 4px 0; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; }
+.ef:last-child { border-bottom: none; }
+.eft { color: var(--teal); font-size: 10px; font-weight: 700; }
+
+/* STACK TABLE */
+.st { width: 100%; border-collapse: collapse; }
+.st th { text-align: left; padding: 10px 14px; font-size: 11px; font-weight: 800; color: var(--text3); text-transform: uppercase; letter-spacing: .7px; border-bottom: 2px solid var(--border); background: var(--bg); }
+.st td { padding: 13px 14px; font-size: 13px; border-bottom: 1px solid var(--border); vertical-align: top; }
+.st tr:last-child td { border-bottom: none; }
+.st tr:hover td { background: var(--bg); }
+.sd2 { font-weight: 700; color: var(--cerulean); }
+.sw { color: var(--text2); font-size: 12px; margin-top: 2px; }
+.sv2 { color: var(--text3); font-size: 12px; }
+.scat { color: var(--text2); font-size: 11px; font-weight: 800; text-transform: uppercase; }
+.ck { color: var(--green); margin-right: 3px; }
+
+/* MVP */
+.mc { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; }
+.mv { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r); padding: 18px; }
+.mv1 { border-top: 4px solid var(--green); }
+.mv2 { border-top: 4px solid var(--cerulean); }
+.mv3 { border-top: 4px solid var(--text3); }
+.mh { font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+.mt { font-size: 11px; color: var(--text3); margin-bottom: 14px; font-weight: 600; }
+.mi { display: flex; gap: 8px; align-items: flex-start; padding: 7px 0; border-bottom: 1px solid var(--border); font-size: 13px; color: var(--text2); }
+.mi:last-child { border-bottom: none; }
+.md { width: 7px; height: 7px; border-radius: 50%; margin-top: 5px; flex-shrink: 0; }
+
+/* SEARCH */
+.ws { background: var(--surface); border: 1.5px solid var(--border); border-radius: var(--r); padding: 18px; margin-bottom: 14px; }
+.wst { font-size: 11px; font-weight: 800; color: var(--text3); text-transform: uppercase; letter-spacing: .7px; margin-bottom: 12px; }
+.fr { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; margin-bottom: 12px; }
+.ff { display: flex; flex-direction: column; gap: 4px; }
+.fl { font-size: 11px; color: var(--text2); font-weight: 600; }
+.fi { background: var(--bg); border: 1.5px solid var(--border); border-radius: 8px; padding: 7px 11px; font-size: 13px; color: var(--text); width: 100%; font-family: var(--font); }
+.tr { display: flex; gap: 14px; flex-wrap: wrap; }
+.ti { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--text2); }
+.tg { width: 38px; height: 22px; border-radius: 20px; position: relative; cursor: pointer; transition: background .2s; flex-shrink: 0; }
+.tg.on { background: var(--teal); }
+.tg.off { background: #ddd; }
+.tth { position: absolute; top: 3px; width: 16px; height: 16px; border-radius: 50%; background: #fff; transition: left .2s; box-shadow: 0 1px 3px rgba(0,0,0,.2); }
+.tg.on .tth { left: 19px; }
+.tg.off .tth { left: 3px; }
+
+/* APPLY */
+.as { display: flex; margin-bottom: 22px; }
+.ast { flex: 1; text-align: center; padding: 9px 5px; font-size: 12px; border-bottom: 3px solid var(--border); color: var(--text3); font-weight: 600; }
+.ast.done { border-color: var(--green); color: var(--green); }
+.ast.cur { border-color: var(--cerulean); color: var(--cerulean); font-weight: 800; }
+.a3 { display: grid; grid-template-columns: 175px 1fr 215px; gap: 14px; }
+.de { background: var(--bg); border: 1.5px solid var(--border); border-radius: var(--r); padding: 18px; font-size: 13px; color: var(--text); line-height: 1.8; min-height: 290px; }
+.dh { background: #e0f0f7; color: var(--cerulean); border-radius: 4px; padding: 1px 5px; font-style: italic; font-weight: 600; }
+.to { display: flex; align-items: center; gap: 8px; padding: 8px 11px; border-radius: 9px; font-size: 13px; cursor: pointer; margin-bottom: 5px; border: 1.5px solid var(--border); background: var(--bg); color: var(--text2); transition: all .12s; }
+.to.sel { border-color: var(--cerulean); background: #e0f0f7; color: var(--cerulean); }
+.tor { width: 14px; height: 14px; border-radius: 50%; border: 2px solid var(--border); flex-shrink: 0; }
+.to.sel .tor { border-color: var(--cerulean); background: var(--cerulean); }
+
+/* STICKIES */
+.sb { display: grid; grid-template-columns: repeat(4,1fr); gap: 14px; }
+.sk { border-radius: 6px; padding: 14px; font-size: 12px; line-height: 1.65; min-height: 135px; transform: rotate(var(--rot,0deg)); box-shadow: 2px 3px 10px rgba(0,0,0,.08); }
+.ska { background: #fffde7; border-left: 4px solid #f5d060; color: #5a4500; }
+.skb { background: #e0f7fa; border-left: 4px solid var(--teal); color: #00494e; }
+.skc { background: #fff0ee; border-left: 4px solid var(--coral); color: #7a1a14; }
+.skd { background: #e8f5e9; border-left: 4px solid #4caf50; color: #1b5e20; }
+.skn { font-size: 10px; font-weight: 800; opacity: .6; margin-bottom: 5px; letter-spacing: .5px; }
+.sks { font-size: 10px; font-weight: 800; margin-top: 9px; opacity: .75; }
+
+/* PLACEHOLDER */
+.pimg { display: flex; align-items: center; justify-content: center; background: repeating-linear-gradient(45deg,var(--apricot) 0,var(--apricot) 8px,#fff5e8 8px,#fff5e8 16px); color: var(--text3); font-size: 12px; }
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--teal); }
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="logo"><div class="logo-dot"></div>Flat<em>Finder</em> <span class="badge bt" style="font-size:10px;margin-left:4px">WIREFRAME</span></div>
+  <div class="tabs">
+    <button class="tab active"  onclick="S('dashboard')">🏠 Dashboard</button>
+    <button class="tab"         onclick="S('kanban')">📋 Kanban</button>
+    <button class="tab"         onclick="S('search')">🔍 Search</button>
+    <button class="tab"         onclick="S('apply')">✍️ Apply</button>
+    <button class="tab"         onclick="S('agents')">🤖 Agents</button>
+    <button class="tab"         onclick="S('pipeline')">⚙️ Pipeline</button>
+    <button class="tab"         onclick="S('data')">🗄️ Data</button>
+    <button class="tab"         onclick="S('stack')">🛠️ Stack</button>
+    <button class="tab"         onclick="S('mvp')">🗺️ MVP</button>
+    <button class="tab"         onclick="S('qs')">❓ Questions</button>
+  </div>
+  <div class="notif">🔔 3 alerts</div>
+</div>
+
+<div class="layout">
+<div class="sidebar">
+  <div class="sb-section">
+    <div class="sb-label">Navigate</div>
+    <div class="sb-item active" onclick="S('dashboard')"><span>🏠</span> Dashboard</div>
+    <div class="sb-item"        onclick="S('kanban')"  ><span>📋</span> Kanban Board</div>
+    <div class="sb-item"        onclick="S('search')"  ><span>🔍</span> Searches <span class="sb-count">2</span></div>
+    <div class="sb-item"><span>❤️</span> Saved <span class="sb-count">12</span></div>
+    <div class="sb-item"        onclick="S('apply')"   ><span>📄</span> Applications <span class="sb-count">3</span></div>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label">Design</div>
+    <div class="sb-item" onclick="S('agents')"  ><span>🤖</span> Agents</div>
+    <div class="sb-item" onclick="S('pipeline')"><span>⚙️</span> Pipeline</div>
+    <div class="sb-item" onclick="S('data')"    ><span>🗄️</span> Data Model</div>
+    <div class="sb-item" onclick="S('stack')"   ><span>🛠️</span> Tech Stack</div>
+    <div class="sb-item" onclick="S('mvp')"     ><span>🗺️</span> MVP Scope</div>
+    <div class="sb-item" onclick="S('qs')"      ><span>❓</span> Open Questions</div>
+  </div>
+  <div class="sb-section">
+    <div class="sb-label">Agent Status</div>
+    <div class="agent-row"><div class="adot" style="background:var(--green)"></div>ScoutAgent<span style="margin-left:auto;font-size:10px;font-weight:800;color:var(--green)">LIVE</span></div>
+    <div class="agent-row"><div class="adot" style="background:var(--green)"></div>ShieldAgent<span style="margin-left:auto;font-size:10px;font-weight:800;color:var(--green)">LIVE</span></div>
+    <div class="agent-row"><div class="adot" style="background:var(--teal)"></div>BlacklistAgent<span style="margin-left:auto;font-size:10px;font-weight:800;color:var(--teal)">LIVE</span></div>
+    <div class="agent-row"><div class="adot" style="background:var(--coral)"></div>BuildingAgent<span style="margin-left:auto;font-size:10px;font-weight:800;color:var(--coral)">PLAN</span></div>
+    <div class="agent-row"><div class="adot" style="background:var(--text3)"></div>ScoringAgent<span style="margin-left:auto;font-size:10px;font-weight:800;color:var(--text3)">PLAN</span></div>
+  </div>
+</div>
+
+<div class="main">
+
+<!-- DASHBOARD -->
+<div id="screen-dashboard" class="screen active">
+  <div class="ph"><h1>Today's Listings — Toronto 🍁</h1><p>47 new listings verified since midnight · Last scan 4 min ago</p></div>
+  <div class="stats">
+    <div class="stat" style="border-top:4px solid var(--teal)"><div class="sv" style="color:var(--cerulean)">47</div><div class="sl">Listings Today</div><div class="sd up">↑ 12 from yesterday</div></div>
+    <div class="stat" style="border-top:4px solid var(--coral)"><div class="sv" style="color:var(--coral)">8</div><div class="sl">Flagged / Scam</div><div class="sd dn">↑ 3 this hour</div></div>
+    <div class="stat" style="border-top:4px solid var(--green)"><div class="sv" style="color:var(--green)">14</div><div class="sl">High Match (90%+)</div><div class="sd up">↑ 5 new</div></div>
+    <div class="stat" style="border-top:4px solid var(--cerulean)"><div class="sv" style="color:var(--cerulean)">3</div><div class="sl">Applications Sent</div><div class="sd" style="color:var(--text3)">2 awaiting reply</div></div>
+  </div>
+  <div class="g2">
+    <div>
+      <div class="ct">Top Matches</div>
+      <div class="g3">
+        <div class="lc"><div class="li"><div class="pimg" style="width:100%;height:100%">📷 Photo</div><div class="lmatch">96%</div><div class="lstatus"><span class="badge bg" style="font-size:10px">✓ Verified</span></div></div><div class="lb"><div class="la">241 Ossington Ave, #3</div><div class="lp">$1,750/mo</div><div class="lm"><span>🛏 1 bed</span><span>🐾 Pets</span></div><div class="lax"><button class="bsm bp" onclick="S('apply')">Apply</button><button class="bsm bgh">Save</button></div></div></div>
+        <div class="lc"><div class="li"><div class="pimg" style="width:100%;height:100%">📷 Photo</div><div class="lmatch">91%</div><div class="lstatus"><span class="badge bg" style="font-size:10px">✓ Verified</span></div></div><div class="lb"><div class="la">55 Roncesvalles, 2F</div><div class="lp">$1,680/mo</div><div class="lm"><span>🛏 1 bed</span><span>🧺 Laundry</span></div><div class="lax"><button class="bsm bp" onclick="S('apply')">Apply</button><button class="bsm bgh">Save</button></div></div></div>
+        <div class="lc"><div class="li"><div class="pimg" style="width:100%;height:100%">📷 Photo</div><div class="lmatch">88%</div><div class="lstatus"><span class="badge by" style="font-size:10px">⚠ Review</span></div></div><div class="lb"><div class="la">1040 College St, Apt 7</div><div class="lp">$1,800/mo</div><div class="lm"><span>🛏 1 bed</span><span>📍 Dufferin</span></div><div class="lax"><button class="bsm bgh">Review</button><button class="bsm bgh">Save</button></div></div></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="ct">Agent Activity</div>
+      <div class="ai"><div class="adott" style="background:var(--coral)"></div><div class="ax"><strong>ShieldAgent</strong> flagged 3 listings — duplicate images</div><div class="at">2m</div></div>
+      <div class="ai"><div class="adott" style="background:var(--green)"></div><div class="ax"><strong>ScoutAgent</strong> ingested 12 from Kijiji</div><div class="at">4m</div></div>
+      <div class="ai"><div class="adott" style="background:var(--coral)"></div><div class="ax"><strong>BlacklistAgent</strong> blocked 1 — Akelius</div><div class="at">9m</div></div>
+      <div class="ai"><div class="adott" style="background:var(--cerulean)"></div><div class="ax"><strong>ScoringAgent</strong> re-ranked 47 listings</div><div class="at">14m</div></div>
+      <div class="ai"><div class="adott" style="background:var(--green)"></div><div class="ax"><strong>ScoutAgent</strong> 9 new in Leslieville</div><div class="at">18m</div></div>
+      <div class="ai"><div class="adott" style="background:var(--coral)"></div><div class="ax"><strong>ShieldAgent</strong> flagged "$900/1BR downtown" — scam</div><div class="at">25m</div></div>
+      <div class="ai"><div class="adott" style="background:var(--teal)"></div><div class="ax"><strong>ApplicationAgent</strong> draft ready — 241 Ossington</div><div class="at">1h</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- KANBAN -->
+<div id="screen-kanban" class="screen">
+  <div class="ph"><h1>Listing Pipeline — Kanban</h1><p>Track every listing from scrape to signed lease</p></div>
+  <div class="kw">
+
+    <div class="kc">
+      <div class="kch"><div class="kct">🔍 Incoming <span class="badge bt">7</span></div></div>
+      <div class="ks" style="background:var(--teal)"></div>
+      <div class="kca">
+        <div class="kk"><div class="kka">892 Bloor St W, #4</div><div class="kkp">$1,795/mo</div><div class="kkm">🛏 1 bed · 🐾 Pets OK</div><div class="kkf"><span class="kks">Kijiji</span><span class="badge bt">New</span></div></div>
+        <div class="kk"><div class="kka">304 Dovercourt Rd, 2F</div><div class="kkp">$1,700/mo</div><div class="kkm">🛏 1 bed · 🧺 In-unit</div><div class="kkf"><span class="kks">Zumper</span><span class="badge bt">New</span></div></div>
+        <div class="kk"><div class="kka">77 Lansdowne Ave, #1</div><div class="kkp">$1,650/mo</div><div class="kkm">🛏 1 bed · 🏠 Basement</div><div class="kkf"><span class="kks">Rentals.ca</span><span class="badge bt">New</span></div></div>
+        <button class="kadd">+ Add manually</button>
+      </div>
+    </div>
+
+    <div class="kc">
+      <div class="kch"><div class="kct">🛡️ Verifying <span class="badge by">3</span></div></div>
+      <div class="ks" style="background:var(--coral)"></div>
+      <div class="kca">
+        <div class="kk" style="border-left:3px solid var(--coral)"><div class="kka">500 Queen St W, #12</div><div class="kkp">$1,750/mo</div><div class="kkm">🛏 1 bed · 🧺 In-unit</div><div class="kkf"><span class="kks">Kijiji</span><span class="badge by">⏳ Shield</span></div></div>
+        <div class="kk" style="border-left:3px solid var(--coral)"><div class="kka">21 Gladstone Ave, #6</div><div class="kkp">$1,600/mo</div><div class="kkm">🛏 1 bed · 🐾 Pets OK</div><div class="kkf"><span class="kks">Zumper</span><span class="badge by">⏳ Blacklist</span></div></div>
+        <button class="kadd">+ Add manually</button>
+      </div>
+    </div>
+
+    <div class="kc">
+      <div class="kch"><div class="kct">⭐ Shortlisted <span class="badge bb">4</span></div></div>
+      <div class="ks" style="background:var(--cerulean)"></div>
+      <div class="kca">
+        <div class="kk" style="border-left:3px solid var(--cerulean)"><div class="kka">241 Ossington Ave, #3</div><div class="kkp">$1,750/mo</div><div class="kkm">🛏 1 bed · 🐾 Pets OK</div><div class="kkf"><span class="kks">Kijiji</span><span class="badge bb">96% match</span></div></div>
+        <div class="kk" style="border-left:3px solid var(--cerulean)"><div class="kka">55 Roncesvalles, 2F</div><div class="kkp">$1,680/mo</div><div class="kkm">🛏 1 bed · 🧺 In-unit</div><div class="kkf"><span class="kks">Rentals.ca</span><span class="badge bb">91% match</span></div></div>
+        <div class="kk" style="border-left:3px solid var(--cerulean)"><div class="kka">78 Brock Ave, Main Fl</div><div class="kkp">$1,725/mo</div><div class="kkm">🛏 1 bed · 🐾 Pets OK</div><div class="kkf"><span class="kks">Zumper</span><span class="badge bb">89% match</span></div></div>
+        <button class="kadd">+ Add manually</button>
+      </div>
+    </div>
+
+    <div class="kc">
+      <div class="kch"><div class="kct">📄 Applied <span class="badge bap">3</span></div></div>
+      <div class="ks" style="background:var(--apricot)"></div>
+      <div class="kca">
+        <div class="kk" style="border-left:3px solid #e0a060"><div class="kka">109 Ossington Ave, #2</div><div class="kkp">$1,800/mo</div><div class="kkm">🛏 1 bed · 🐾 Pets OK</div><div class="kkf"><span class="kks">Sent May 24</span><span class="badge by">⏳ No reply</span></div></div>
+        <div class="kk" style="border-left:3px solid #e0a060"><div class="kka">33 Pearson Ave, #4</div><div class="kkp">$1,650/mo</div><div class="kkm">🛏 1 bed · 🧺 In-unit</div><div class="kkf"><span class="kks">Sent May 22</span><span class="badge bt">💬 Replied</span></div></div>
+        <button class="kadd">+ Add manually</button>
+      </div>
+    </div>
+
+    <div class="kc">
+      <div class="kch"><div class="kct">📅 Viewing <span class="badge bg">2</span></div></div>
+      <div class="ks" style="background:var(--green)"></div>
+      <div class="kca">
+        <div class="kk" style="border-left:3px solid var(--green)"><div class="kka">33 Pearson Ave, #4</div><div class="kkp">$1,650/mo</div><div class="kkm">May 28 · 2:00pm</div><div class="kkf"><span class="kks">Zumper</span><span class="badge bg">📅 Confirmed</span></div></div>
+        <div class="kk" style="border-left:3px solid var(--green)"><div class="kka">241 Ossington Ave, #3</div><div class="kkp">$1,750/mo</div><div class="kkm">May 30 · 11:00am</div><div class="kkf"><span class="kks">Kijiji</span><span class="badge bg">📅 Confirmed</span></div></div>
+        <button class="kadd">+ Add manually</button>
+      </div>
+    </div>
+
+    <div class="kc">
+      <div class="kch"><div class="kct">🏆 Outcome <span class="badge bgr">5</span></div></div>
+      <div class="ks" style="background:var(--text3)"></div>
+      <div class="kca">
+        <div class="kk" style="border-left:3px solid var(--coral);opacity:.75"><div class="kka">440 Spadina Ave, #3</div><div class="kkp">$1,780/mo</div><div class="kkm">Already rented out</div><div class="kkf"><span class="kks">Kijiji</span><span class="badge bc">✗ Gone</span></div></div>
+        <div class="kk" style="border-left:3px solid var(--text3);opacity:.75"><div class="kka">198 Dufferin St, #8</div><div class="kkp">$1,700/mo</div><div class="kkm">Didn't like in person</div><div class="kkf"><span class="kks">Zumper</span><span class="badge bgr">✗ Passed</span></div></div>
+        <button class="kadd">+ Add manually</button>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- SEARCH -->
+<div id="screen-search" class="screen">
+  <div class="ph"><h1>Configure Your Search</h1><p>Set your filters — agents do the rest</p></div>
+  <div class="g2">
+    <div>
+      <div class="ws"><div class="wst">💰 Budget & Basics</div><div class="fr"><div class="ff"><div class="fl">Max Rent</div><input class="fi" value="$1,800/month" readonly></div><div class="ff"><div class="fl">Bedrooms</div><input class="fi" value="1 bedroom" readonly></div><div class="ff"><div class="fl">Bathrooms</div><input class="fi" value="1+" readonly></div><div class="ff"><div class="fl">Min Sq Ft</div><input class="fi" value="Any" readonly></div></div><div class="tr"><div class="ti"><div class="tg on"><div class="tth"></div></div>Pet-friendly</div><div class="ti"><div class="tg on"><div class="tth"></div></div>In-unit laundry</div><div class="ti"><div class="tg off"><div class="tth"></div></div>Parking</div><div class="ti"><div class="tg off"><div class="tth"></div></div>Furnished</div></div></div>
+      <div class="ws"><div class="wst">📍 Geography</div><div class="pimg" style="height:150px;border-radius:8px;margin-bottom:12px;border:1.5px solid var(--border)">🗺️ Draw search boundary on map</div><div style="display:flex;flex-wrap:wrap;gap:6px"><span class="badge bb">Ossington ✓</span><span class="badge bb">Roncesvalles ✓</span><span class="badge bb">Leslieville ✓</span><span class="badge bb">Corso Italia ✓</span><span class="badge bgr">+ Add more</span></div></div>
+      <div class="ws"><div class="wst">🤖 AI Preferences</div><div style="margin-bottom:14px"><div class="fl" style="margin-bottom:6px">Prioritise: Price ←→ Location</div><input type="range" value="60" style="width:100%;accent-color:var(--cerulean)"><div style="display:flex;justify-content:space-between;font-size:11px;color:var(--text3)"><span>Cheapest</span><span>Best Location</span></div></div><div class="tr"><div class="ti"><div class="tg on"><div class="tth"></div></div>Prioritise fast-responding landlords</div></div></div>
+      <div class="ws"><div class="wst">🚫 Blacklist Rules</div><div class="tr" style="flex-direction:column;gap:10px"><div class="ti"><div class="tg on"><div class="tth"></div></div>Auto-block Akelius properties</div><div class="ti"><div class="tg on"><div class="tth"></div></div>Auto-block buildings with 3+ complaints</div><div class="ti"><div class="tg on"><div class="tth"></div></div>Auto-block listings flagged on r/TorontoRenting</div><div class="ti"><div class="tg off"><div class="tth"></div></div>Auto-block no-lease offers</div></div></div>
+      <button class="btn bp" style="width:100%;border-radius:10px;font-size:14px">🚀 Run Search</button>
+    </div>
+    <div class="card" style="align-self:start">
+      <div class="ct">Platforms</div>
+      <div class="ai"><div class="adott" style="background:var(--green)"></div><div class="ax">Kijiji Toronto</div><span class="badge bg" style="margin-left:auto">Live</span></div>
+      <div class="ai"><div class="adott" style="background:var(--green)"></div><div class="ax">Zumper</div><span class="badge bg" style="margin-left:auto">Live</span></div>
+      <div class="ai"><div class="adott" style="background:var(--green)"></div><div class="ax">Rentals.ca</div><span class="badge bg" style="margin-left:auto">Live</span></div>
+      <div class="ai"><div class="adott" style="background:var(--coral)"></div><div class="ax">Facebook Marketplace</div><span class="badge by" style="margin-left:auto">Beta</span></div>
+      <div class="ai"><div class="adott" style="background:var(--text3)"></div><div class="ax">PadMapper</div><span class="badge bgr" style="margin-left:auto">Soon</span></div>
+      <div style="margin-top:14px;padding:12px;background:var(--bg);border-radius:10px;border:1.5px solid var(--border);font-size:12px;color:var(--text2)"><div style="font-weight:800;color:var(--cerulean);margin-bottom:4px">Estimated Daily Results</div>~40–80 verified listings/day matching your filters</div>
+    </div>
+  </div>
+</div>
+
+<!-- APPLY -->
+<div id="screen-apply" class="screen">
+  <div class="ph"><h1>Application Builder</h1><p>AI-assisted rental applications in 5 steps</p></div>
+  <div class="as"><div class="ast done">✓ 1. Profile</div><div class="ast done">✓ 2. Listing</div><div class="ast cur">● 3. Draft</div><div class="ast">4. Review</div><div class="ast">5. Send</div></div>
+  <div class="a3">
+    <div class="card" style="align-self:start">
+      <div class="ct">Applying To</div>
+      <div class="pimg" style="height:85px;border-radius:8px;margin-bottom:10px;border:1.5px solid var(--border)">📷 Photo</div>
+      <div style="font-size:13px;font-weight:700;margin-bottom:3px">241 Ossington Ave, #3</div>
+      <div style="font-size:19px;font-weight:800;color:var(--cerulean);margin-bottom:7px">$1,750/mo</div>
+      <div style="font-size:12px;color:var(--text2);margin-bottom:8px">🛏 1 bed · 🚿 1 bath · 🐾 Pets</div>
+      <div class="badge bg" style="margin-bottom:10px">✓ Verified</div><br>
+      <div style="font-size:12px;color:var(--text2);margin-top:8px">Landlord: <strong>J. Macdonald</strong></div>
+      <div style="font-size:12px;color:var(--text2)">Reputation: <span style="color:var(--green);font-weight:700">8.1/10</span></div>
+    </div>
+    <div>
+      <div class="de">
+        <p style="margin-bottom:12px">Hi there,</p>
+        <p style="margin-bottom:12px"><span class="dh">[PERSONALISATION HOOK]</span> I came across your listing for 241 Ossington and was immediately drawn to it — the neighbourhood is exactly where I've been hoping to land, and the in-unit laundry is a genuine non-negotiable for me.</p>
+        <p style="margin-bottom:12px"><span class="dh">[WHY THIS UNIT]</span> The natural light and proximity to Ossington station make this a particularly strong fit for my routine as a remote worker.</p>
+        <p style="margin-bottom:12px"><span class="dh">[TENANT PROFILE]</span> I'm a professional renter with a stable income, excellent rental history, and a well-trained hypoallergenic dog. 4 years in Toronto, zero missed payments.</p>
+        <p style="margin-bottom:12px"><span class="dh">[CALL TO ACTION]</span> I'd love to schedule a viewing at your earliest convenience — flexible on timing and can move quickly.</p>
+        <p>Warm regards,<br><strong>Lila</strong></p>
+      </div>
+      <div style="display:flex;gap:8px;margin-top:11px">
+        <button class="bsm bgh" style="flex:1">🔄 Regenerate</button>
+        <button class="bsm bgh" style="flex:1">✏️ Edit</button>
+        <button class="bsm bp" style="flex:1">Review →</button>
+      </div>
+    </div>
+    <div class="card" style="align-self:start">
+      <div class="ct">Tone</div>
+      <div class="to"><div class="tor"></div> Professional</div>
+      <div class="to sel"><div class="tor"></div> Warm & Personal</div>
+      <div class="to"><div class="tor"></div> Concise</div>
+      <div class="ct" style="margin-top:18px">Attachments</div>
+      <div class="tr" style="flex-direction:column;gap:8px">
+        <div class="ti"><div class="tg on"><div class="tth"></div></div><span style="font-size:12px">Employment letter</span></div>
+        <div class="ti"><div class="tg on"><div class="tth"></div></div><span style="font-size:12px">Last 2 paystubs</span></div>
+        <div class="ti"><div class="tg off"><div class="tth"></div></div><span style="font-size:12px">Credit score</span></div>
+        <div class="ti"><div class="tg on"><div class="tth"></div></div><span style="font-size:12px">References (2)</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AGENTS -->
+<div id="screen-agents" class="screen">
+  <div class="ph"><h1>Agent Roster</h1><p>7 specialised AI agents powering the pipeline</p></div>
+  <div class="ag3">
+    <div class="agc"><div class="agi">🔍</div><div class="agn">ScoutAgent</div><div class="agr">Scrapes all platforms, normalises listings, pushes to processing queue.</div><div class="agt"><span class="tc">Bright Data</span><span class="tc">Kijiji</span><span class="tc">Zumper API</span></div><span class="badge bg">● LIVE</span></div>
+    <div class="agc"><div class="agi">🛡️</div><div class="agn">ShieldAgent</div><div class="agr">Scam detection, duplicate images, phone OSINT, URL reputation on every listing.</div><div class="agt"><span class="tc">Reverse image</span><span class="tc">URL reputation</span><span class="tc">Phone OSINT</span></div><span class="badge bg">● LIVE</span></div>
+    <div class="agc"><div class="agi">📋</div><div class="agn">BlacklistAgent</div><div class="agr">Cross-references landlords and buildings against internal DB and community sources.</div><div class="agt"><span class="tc">Internal DB</span><span class="tc">Reddit</span><span class="tc">Google Reviews</span></div><span class="badge bg">● LIVE</span></div>
+    <div class="agc"><div class="agi">🏠</div><div class="agn">BuildingAgent</div><div class="agr">Enriches listings with year built, maintenance score, known issues, neighbourhood data.</div><div class="agt"><span class="tc">MPAC</span><span class="tc">Google Maps</span><span class="tc">RentSeeker</span></div><span class="badge by">◌ PLANNED</span></div>
+    <div class="agc"><div class="agi">📊</div><div class="agn">ScoringAgent</div><div class="agr">Personalised match score using user preference profile, budget, and location weights.</div><div class="agt"><span class="tc">Claude scoring</span><span class="tc">User profile</span></div><span class="badge by">◌ PLANNED</span></div>
+    <div class="agc"><div class="agi">✍️</div><div class="agn">ApplicationAgent</div><div class="agr">Drafts personalised cover letters adapting tone to each listing and landlord.</div><div class="agt"><span class="tc">Claude Sonnet</span><span class="tc">User profile</span></div><span class="badge bgr">◌ PLANNED</span></div>
+    <div class="agc"><div class="agi">📅</div><div class="agn">SchedulerAgent</div><div class="agr">Books viewings, sends landlord messages, tracks response status.</div><div class="agt"><span class="tc">Calendar MCP</span><span class="tc">Gmail MCP</span><span class="tc">Twilio</span></div><span class="badge bgr">◌ PLANNED</span></div>
+  </div>
+</div>
+
+<!-- PIPELINE -->
+<div id="screen-pipeline" class="screen">
+  <div class="ph"><h1>Agent Pipeline Flow</h1><p>How a listing moves from raw scrape to your dashboard</p></div>
+  <div class="pf">
+    <div class="ps"><div class="pr"><span class="pn">1</span><div class="pcon"><div class="pt">ScoutAgent — Ingest</div><div class="pd2">Scrapes Kijiji, Zumper, Rentals.ca → normalises → pushes to queue</div></div></div></div>
+    <div class="pc"></div>
+    <div class="pd"><span>🛡️</span><div><div style="font-size:11px;font-weight:600;margin-bottom:2px">ShieldAgent — Scam Check</div>Duplicate images? Suspicious phone? URL flagged? Price anomaly?</div></div>
+    <div class="pb" style="margin:6px 0">
+      <div class="ps pfl"><div class="pt" style="color:var(--coral)">✗ FLAGGED</div><div class="pd2">Archived with reason logged.</div></div>
+      <div class="ps pp"><div class="pt" style="color:var(--green)">✓ PASS — Continue</div><div class="pd2">Proceeds to blacklist check →</div></div>
+    </div>
+    <div class="pd"><span>📋</span><div><div style="font-size:11px;font-weight:600;margin-bottom:2px">BlacklistAgent — Landlord/Building Check</div>Known bad actor? Akelius? 3+ complaints? User's personal blacklist?</div></div>
+    <div class="pb" style="margin:6px 0">
+      <div class="ps pfl"><div class="pt" style="color:var(--coral)">✗ BLACKLISTED</div><div class="pd2">Filtered out permanently.</div></div>
+      <div class="ps pp"><div class="pt" style="color:var(--green)">✓ PASS — Enrich</div><div class="pd2">Moves to parallel enrichment →</div></div>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="ps"><div class="pr"><span class="pn">3a</span><div class="pcon"><div class="pt">BuildingAgent</div><div class="pd2">MPAC, maintenance score, neighbourhood rating</div></div></div></div>
+      <div class="ps"><div class="pr"><span class="pn">3b</span><div class="pcon"><div class="pt">ScoringAgent</div><div class="pd2">Match score against user preferences</div></div></div></div>
+    </div>
+    <div class="pc"></div>
+    <div class="ps"><div class="pr"><span class="pn">4</span><div class="pcon"><div class="pt">Push to Dashboard + Kanban "Shortlisted"</div><div class="pd2">Enriched card appears ranked by match score. Notification if 90%+.</div></div></div></div>
+    <div class="pc"></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div class="ps" style="border-top:3px solid var(--teal)"><div class="pr"><span class="pn" style="background:var(--teal)">5a</span><div class="pcon"><div class="pt">ApplicationAgent</div><div class="pd2">Draft → review → send → move to "Applied" on Kanban</div></div></div></div>
+      <div class="ps" style="border-top:3px solid var(--teal)"><div class="pr"><span class="pn" style="background:var(--teal)">5b</span><div class="pcon"><div class="pt">SchedulerAgent</div><div class="pd2">Book viewing → message landlord → move to "Viewing"</div></div></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- DATA MODEL -->
+<div id="screen-data" class="screen">
+  <div class="ph"><h1>Data Model</h1><p>Core entities and relationships</p></div>
+  <div class="eg">
+    <div class="ec"><div class="en">👤 USER</div><div class="ef">id <span class="eft">UUID PK</span></div><div class="ef">email <span class="eft">string</span></div><div class="ef">preferences_json <span class="eft">jsonb</span></div><div class="ef">budget_max <span class="eft">integer</span></div><div class="ef">blacklist_rules <span class="eft">jsonb</span></div><div class="ef">application_profile <span class="eft">jsonb</span></div></div>
+    <div class="ec"><div class="en">🏠 LISTING</div><div class="ef">id <span class="eft">UUID PK</span></div><div class="ef">source_platform <span class="eft">enum</span></div><div class="ef">address <span class="eft">string</span></div><div class="ef">price_cents <span class="eft">integer</span></div><div class="ef">shield_status <span class="eft">enum</span></div><div class="ef">blacklist_status <span class="eft">enum</span></div><div class="ef">match_score <span class="eft">float</span></div><div class="ef">landlord_id <span class="eft">UUID FK</span></div></div>
+    <div class="ec"><div class="en">🧑‍💼 LANDLORD</div><div class="ef">id <span class="eft">UUID PK</span></div><div class="ef">name <span class="eft">string</span></div><div class="ef">phone <span class="eft">string</span></div><div class="ef">reputation_score <span class="eft">float</span></div><div class="ef">complaint_count <span class="eft">integer</span></div><div class="ef">known_properties <span class="eft">string[]</span></div><div class="ef">blacklisted <span class="eft">boolean</span></div></div>
+    <div class="ec"><div class="en">🏗️ BUILDING</div><div class="ef">id <span class="eft">UUID PK</span></div><div class="ef">address <span class="eft">string</span></div><div class="ef">year_built <span class="eft">integer</span></div><div class="ef">maintenance_score <span class="eft">float</span></div><div class="ef">known_issues <span class="eft">text[]</span></div><div class="ef">blacklisted <span class="eft">boolean</span></div></div>
+    <div class="ec"><div class="en">📄 APPLICATION</div><div class="ef">id <span class="eft">UUID PK</span></div><div class="ef">user_id <span class="eft">UUID FK</span></div><div class="ef">listing_id <span class="eft">UUID FK</span></div><div class="ef">draft_text <span class="eft">text</span></div><div class="ef">tone <span class="eft">enum</span></div><div class="ef">status <span class="eft">enum</span></div><div class="ef">sent_at <span class="eft">timestamptz</span></div></div>
+    <div class="ec"><div class="en">⚙️ AGENT_EVENT</div><div class="ef">id <span class="eft">UUID PK</span></div><div class="ef">agent_name <span class="eft">string</span></div><div class="ef">listing_id <span class="eft">UUID FK?</span></div><div class="ef">event_type <span class="eft">enum</span></div><div class="ef">result <span class="eft">enum</span></div><div class="ef">duration_ms <span class="eft">integer</span></div></div>
+  </div>
+  <div class="card"><div class="ct">Relationships</div><div style="font-size:13px;color:var(--text2);display:grid;grid-template-columns:repeat(3,1fr);gap:12px"><div>USER <span style="color:var(--cerulean);font-weight:700">→ matches →</span> LISTING</div><div>USER <span style="color:var(--cerulean);font-weight:700">→ sends →</span> APPLICATION</div><div>LISTING <span style="color:var(--cerulean);font-weight:700">→ has →</span> LANDLORD</div><div>LISTING <span style="color:var(--cerulean);font-weight:700">→ at →</span> BUILDING</div><div>APPLICATION <span style="color:var(--cerulean);font-weight:700">→ for →</span> LISTING</div><div>AGENT_EVENT <span style="color:var(--cerulean);font-weight:700">→ re →</span> LISTING</div></div></div>
+</div>
+
+<!-- TECH STACK -->
+<div id="screen-stack" class="screen">
+  <div class="ph"><h1>Tech Stack Decisions</h1><p>What we're using and why not the alternative</p></div>
+  <div class="card">
+    <table class="st">
+      <thead><tr><th>Layer</th><th>Decision ✓</th><th>Why Not Alternative</th></tr></thead>
+      <tbody>
+        <tr><td><span class="scat">Scraping</span></td><td><span class="sd2"><span class="ck">✓</span>Bright Data MCP</span><div class="sw">Residential proxies, anti-bot bypass, 40+ platforms, structured output</div></td><td><span class="sv2">vs Puppeteer</span><div class="sw">IP-blocked on Kijiji within hours. Not sustainable at scale.</div></td></tr>
+        <tr><td><span class="scat">AI Backbone</span></td><td><span class="sd2"><span class="ck">✓</span>Claude Sonnet 4.6</span><div class="sw">Best instruction-following, cheapest per token, native tool-use</div></td><td><span class="sv2">vs GPT-4o</span><div class="sw">Higher cost, weaker multi-step agent reliability</div></td></tr>
+        <tr><td><span class="scat">Orchestration</span></td><td><span class="sd2"><span class="ck">✓</span>Claude Agent SDK + MCP</span><div class="sw">Native to LLM, minimal overhead, each agent = prompt + tools</div></td><td><span class="sv2">vs LangChain</span><div class="sw">Over-engineered, hard to debug, slow to iterate</div></td></tr>
+        <tr><td><span class="scat">Database</span></td><td><span class="sd2"><span class="ck">✓</span>Supabase (Postgres + RLS)</span><div class="sw">Row-level security, realtime subscriptions, built-in auth</div></td><td><span class="sv2">vs Firebase</span><div class="sw">No relational model — joins across landlord/building/listing are complex</div></td></tr>
+        <tr><td><span class="scat">Frontend</span></td><td><span class="sd2"><span class="ck">✓</span>Next.js 15 + Tailwind</span><div class="sw">App router, RSC for fast listing pages, easy Vercel deploy</div></td><td><span class="sv2">vs SvelteKit</span><div class="sw">Smaller ecosystem, fewer component libraries</div></td></tr>
+        <tr><td><span class="scat">Hosting</span></td><td><span class="sd2"><span class="ck">✓</span>Vercel + Railway (workers)</span><div class="sw">Zero-config deploys, Railway for long-running agent processes</div></td><td><span class="sv2">vs AWS</span><div class="sw">Days of setup for a solo team. Ship first, migrate later.</div></td></tr>
+        <tr><td><span class="scat">Email/Comms</span></td><td><span class="sd2"><span class="ck">✓</span>Gmail MCP + Twilio</span><div class="sw">Sends from user's real Gmail = better deliverability + landlord trust</div></td><td><span class="sv2">vs SendGrid</span><div class="sw">Generic sender — landlords respond better to real Gmail addresses</div></td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- MVP -->
+<div id="screen-mvp" class="screen">
+  <div class="ph"><h1>MVP Scope</h1><p>Now · Next · Later — what ships and when</p></div>
+  <div class="mc">
+    <div class="mv mv1"><div class="mh" style="color:var(--green)">✅ NOW — MVP</div><div class="mt">Weeks 1–4</div><div class="mi"><div class="md" style="background:var(--green)"></div>ScoutAgent live on Kijiji + Zumper</div><div class="mi"><div class="md" style="background:var(--green)"></div>ShieldAgent scam + duplicate filter</div><div class="mi"><div class="md" style="background:var(--green)"></div>Manual blacklist DB</div><div class="mi"><div class="md" style="background:var(--green)"></div>Dashboard + Kanban board</div><div class="mi"><div class="md" style="background:var(--green)"></div>Basic filters: price, beds, neighbourhood</div><div class="mi"><div class="md" style="background:var(--green)"></div>AI-assisted application drafting</div><div class="mi"><div class="md" style="background:var(--green)"></div>Auth (Supabase)</div><div class="mi"><div class="md" style="background:var(--green)"></div>Agent activity feed</div></div>
+    <div class="mv mv2"><div class="mh" style="color:var(--cerulean)">🔜 NEXT — v1.1</div><div class="mt">Month 2</div><div class="mi"><div class="md" style="background:var(--cerulean)"></div>BuildingAgent (MPAC + RentSeeker)</div><div class="mi"><div class="md" style="background:var(--cerulean)"></div>ScoringAgent + preference sliders</div><div class="mi"><div class="md" style="background:var(--cerulean)"></div>ApplicationAgent full automation</div><div class="mi"><div class="md" style="background:var(--cerulean)"></div>SchedulerAgent (viewing bookings)</div><div class="mi"><div class="md" style="background:var(--cerulean)"></div>Landlord reputation scoring</div><div class="mi"><div class="md" style="background:var(--cerulean)"></div>Gmail MCP integration</div><div class="mi"><div class="md" style="background:var(--cerulean)"></div>Email alerts for new matches</div></div>
+    <div class="mv mv3"><div class="mh" style="color:var(--text2)">🔭 LATER — v2</div><div class="mt">Month 4+</div><div class="mi"><div class="md" style="background:var(--text3)"></div>Mobile app (Expo / React Native)</div><div class="mi"><div class="md" style="background:var(--text3)"></div>Multi-city support</div><div class="mi"><div class="md" style="background:var(--text3)"></div>AI lease review agent</div><div class="mi"><div class="md" style="background:var(--text3)"></div>Rental alert + waitlist system</div><div class="mi"><div class="md" style="background:var(--text3)"></div>Landlord portal (opt-in)</div><div class="mi"><div class="md" style="background:var(--text3)"></div>Freemium / subscription model</div><div class="mi"><div class="md" style="background:var(--text3)"></div>Community crowd-sourced blacklist</div></div>
+  </div>
+</div>
+
+<!-- OPEN QUESTIONS -->
+<div id="screen-qs" class="screen">
+  <div class="ph"><h1>Open Questions</h1><p>Things to figure out before and during build</p></div>
+  <div class="sb">
+    <div class="sk ska" style="--rot:-1deg"><div class="skn">INFRA #1</div>How do we handle Kijiji's anti-scraping? → Bright Data residential proxies seem right but need to test at scale. Rotate identities per session?<div class="sks">⏳ Under investigation</div></div>
+    <div class="sk skb" style="--rot:.8deg"><div class="skn">INFRA #2</div>Supabase vs PlanetScale at scale? 10k listings/day × 6 months = ~1.8M rows. When do we upgrade?<div class="sks">⏳ Decide at 500k rows</div></div>
+    <div class="sk skc" style="--rot:-.5deg"><div class="skn">ARCH #1</div>ShieldAgent sync or async? Sync = slower dashboard. Async = users briefly see unverified listings. Which is less bad?<div class="sks">💡 Async + loading state</div></div>
+    <div class="sk skd" style="--rot:1.2deg"><div class="skn">PRODUCT #1</div>Blacklist granularity — building-level or landlord-level? Same landlord can have one good building and one bad one.<div class="sks">⏳ Needs design decision</div></div>
+    <div class="sk ska" style="--rot:-.8deg"><div class="skn">ARCH #2</div>Separate microservice for ApplicationAgent? Long-running Claude calls hit Vercel's 30s timeout. Railway worker via queue?<div class="sks">💡 Railway worker via queue</div></div>
+    <div class="sk skb" style="--rot:.6deg"><div class="skn">BIZ #1</div>Monetisation: Freemium? Per-application fee? $15/mo subscription? B2B landlord listings? Which do we test first?<div class="sks">⏳ Talk to 10 users first</div></div>
+    <div class="sk skc" style="--rot:-1.1deg"><div class="skn">LEGAL #1</div>PIPEDA compliance for storing landlord personal data in Canada? Scraping names, phones, emails. Need privacy policy before v1?<div class="sks">🚨 Needs legal review</div></div>
+    <div class="sk skd" style="--rot:.9deg"><div class="skn">PRODUCT #2</div>Onboarding flow — preferences quiz upfront or learn from behaviour? How do we get a usable profile from day one?<div class="sks">💡 4-question quiz on signup</div></div>
+    <div class="sk ska" style="--rot:-.4deg"><div class="skn">UX #1</div>Proactive scam alert even when user hasn't viewed that listing? "We blocked a scam that matched your search profile."<div class="sks">💡 Yes — trust-building feature</div></div>
+    <div class="sk skb" style="--rot:1deg"><div class="skn">INFRA #3</div>Facebook Marketplace scraping? Even Bright Data struggles with FB. Skip MVP or allow user-submitted FB listing links?<div class="sks">⏳ Skip MVP → revisit v1.1</div></div>
+    <div class="sk skc" style="--rot:-.7deg"><div class="skn">ARCH #3</div>Realtime activity feed — Supabase Realtime or polling every 30s? Realtime adds WebSocket complexity. Worth it for MVP?<div class="sks">💡 Polling MVP → Realtime v1.1</div></div>
+    <div class="sk skd" style="--rot:.4deg"><div class="skn">BIZ #2</div>When do we open to users beyond ourselves? Personal tool → closed beta → public. Minimum bar to open the waitlist?<div class="sks">⏳ Waitlist at 100 signups</div></div>
+  </div>
+</div>
+
+</div><!-- /main -->
+</div><!-- /layout -->
+
+<script>
+function S(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.sb-item').forEach(s => s.classList.remove('active'));
+  var el = document.getElementById('screen-' + name);
+  if (el) el.classList.add('active');
+  document.querySelectorAll('.tab').forEach(t => {
+    if (t.getAttribute('onclick') && t.getAttribute('onclick').includes("'" + name + "'")) t.classList.add('active');
+  });
+  document.querySelectorAll('.sb-item').forEach(s => {
+    if (s.getAttribute('onclick') && s.getAttribute('onclick').includes("'" + name + "'")) s.classList.add('active');
+  });
+}
+document.querySelectorAll('.tg').forEach(t => {
+  t.addEventListener('click', function() { this.classList.toggle('on'); this.classList.toggle('off'); });
+});
+document.querySelectorAll('.to').forEach(o => {
+  o.addEventListener('click', function() {
+    document.querySelectorAll('.to').forEach(x => x.classList.remove('sel'));
+    this.classList.add('sel');
+  });
+});
+</script>
+</body>
+</html>
